@@ -44,7 +44,7 @@ Required settings:
 | `postgresql.data_dir`, `postgresql.bin_dir` | PGDATA and the PostgreSQL tools |
 | `postgresql.superuser`, `postgresql.replication` | user names; use the same passwords on every node |
 | `restapi` | port, plus `username`/`password` for the management endpoints |
-| `raft.self_addr`, `raft.partner_addrs` | this node and every other node; all nodes must list the same set of addresses |
+| `raft.self_addr`, `raft.partner_addrs` | this node's address, and the addresses of the **other** nodes (a node must not list itself). Across the cluster, `self_addr` plus `partner_addrs` must give the same set of addresses on every node |
 | `raft.data_dir` | Raft state and the node identity |
 | `raft.tls` | `cert`, `key`, `ca_cert` |
 | `proxy` | ports of the read-write and read-only proxies |

@@ -97,7 +97,7 @@ Remove the Raft leader last and at low load.
 
 **7. Repeat** for node2 and node3.
 
-**8. Tidy up.** Change `raft.partner_addrs` on every node to the current members and restart them one at a time. pg-ha does not check certificate revocation, so a retired host that is still listed there is still accepted at the TLS layer until its certificate expires.
+**8. Tidy up.** On every node, change `raft.partner_addrs` to the **other** current members (a node must not list its own `raft.self_addr`; pg-ha refuses to start if it does), then restart the nodes one at a time. pg-ha does not check certificate revocation, so a retired host that is still listed there is still accepted at the TLS layer until its certificate expires.
 
 ## A node lost its Raft data directory
 
