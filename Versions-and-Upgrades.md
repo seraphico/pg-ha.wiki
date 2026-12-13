@@ -1,0 +1,34 @@
+# Versions and Upgrades
+
+## Version policy
+
+- pg-ha is at 0.x, and a minor release can contain breaking changes.
+- Every release note starts with a **Read before upgrading** section that lists them. Read it before every upgrade: [Releases](https://github.com/seraphico/pg-ha/releases).
+- Downgrades are not supported. An older build refuses Raft files written by a newer format.
+
+## Rules
+
+1. **Run the same pg-ha version on every node.** Mixed versions are not supported. In quorum mode, a mixed cluster cannot hold quorum elections, and `pg-ha-ctl recover` refuses to apply.
+2. **Upgrade all nodes together.** The documented procedure has a short downtime:
+   1. Stop pg-ha on every node (`systemctl stop pg-ha` runs the graceful shutdown).
+   2. Replace `pg-ha` and `pg-ha-ctl` on every node.
+   3. Start every node.
+3. **Use the `pg-ha-ctl` from the same release.** Older CLIs may not read newer REST bodies.
+
+A rolling, one-node-at-a-time upgrade is not documented or tested.
+
+## Breaking changes by release
+
+| Release | What to do before upgrading |
+|---|---|
+| v0.2.4 | Nothing on disk changes. Quorum mode assumes `synchronous_commit` is not `off`; pg-ha now warns when it is. A former leader can be elected again right after a failover, so `/history` can show `old_leader == new_leader`. |
+| v0.2.3 | Nothing on disk changes. Health checks answer **503 `ha_loop_stalled`** when the HA loop is stuck. Load balancers that relied on a stale 200 will now take such a node out. |
+| v0.2.2 | Nothing on disk changes. A non-empty `bootstrap.post_init` is now a startup error; use `post_bootstrap_sql`. |
+| v0.2.1 | **Rebuild the cluster.** The Raft WAL format changed to carry a random node identity, and data directories from v0.2.0 or earlier are refused. `raft.node_id` is now an error, and `raft.data_dir` is required. The first bootstrap needs every node online. |
+| v0.2.0 | **The REST API changed.** Every response has a fixed shape, errors share one object `{code, message, details}`, status codes follow RFC 9110, `/patroni` became `/node`, and LSNs are strings. Update scripts and monitoring that read REST bodies. |
+
+The release notes have the full list.
+
+## Unreleased (on `main`)
+
+Online membership changes (add, promote and remove nodes) are merged on `main`. They will ship in the next release; see [Node Membership](Node-Membership). Raft RPCs now carry an `x-pg-ha-sender-id` header. A request without it is still accepted, but the project rule stays the same: run one version on every node.
