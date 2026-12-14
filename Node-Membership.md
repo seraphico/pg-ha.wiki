@@ -2,7 +2,7 @@
 
 A running cluster can add, promote and remove nodes without downtime. This page gives an overview and a worked example. The Operations Guide has the reference: [Adding a node online](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#adding-a-node-online), [Removing a node online](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#removing-a-node-online) and the full step-by-step procedure [Replacing nodes online](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#replacing-nodes-online), with every precondition, reason code and failure case.
 
-> **Version note:** this is on `main` and will ship in the next release after v0.2.4. In v0.2.4 and earlier, a node that is not part of the cluster refuses to start, and the only way to change the node set is to rebuild the cluster.
+> **Version note:** available since v0.2.5. In v0.2.4 and earlier, a node that is not part of the cluster refuses to start, and the only way to change the node set is to rebuild the cluster.
 
 ## Two separate roles
 

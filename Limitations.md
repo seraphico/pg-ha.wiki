@@ -35,7 +35,7 @@ This page lists what pg-ha does not do, or does only partly. It is kept short on
 
 - The first bootstrap of a new cluster needs every configured node online at once.
 - A node's Raft address cannot be changed.
-- In v0.2.4 and earlier, the node set is fixed: changing it means rebuilding the cluster. On `main`, nodes can be added and removed online ([Node Membership](Node-Membership)). Replacing a node in place with a single command under the same name and address is still not available.
+- In v0.2.4 and earlier, the node set is fixed: changing it means rebuilding the cluster. Since v0.2.5, nodes can be added and removed online ([Node Membership](Node-Membership)). Replacing a node in place with a single command under the same name and address is still not available.
 - Removing the node that is the Raft leader pauses DCS writes for one Raft election, the same pause as a Raft leader failure.
 
 ## Failure handling

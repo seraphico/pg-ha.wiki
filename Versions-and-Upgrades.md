@@ -21,6 +21,7 @@ A rolling, one-node-at-a-time upgrade is not documented or tested.
 
 | Release | What to do before upgrading |
 |---|---|
+| v0.2.5 | Nothing on disk changes. New: online membership changes (`pg-ha-ctl member list/add/promote/remove/cancel` and the matching REST endpoints). A node that the cluster does not list now waits to be added instead of exiting. Raft messages carry an `x-pg-ha-sender-id` header (a message without it is still accepted); this does not make mixed versions supported. See [Node Membership](Node-Membership). |
 | v0.2.4 | Nothing on disk changes. Quorum mode assumes `synchronous_commit` is not `off`; pg-ha now warns when it is. A former leader can be elected again right after a failover, so `/history` can show `old_leader == new_leader`. |
 | v0.2.3 | Nothing on disk changes. Health checks answer **503 `ha_loop_stalled`** when the HA loop is stuck. Load balancers that relied on a stale 200 will now take such a node out. |
 | v0.2.2 | Nothing on disk changes. A non-empty `bootstrap.post_init` is now a startup error; use `post_bootstrap_sql`. |
@@ -29,6 +30,3 @@ A rolling, one-node-at-a-time upgrade is not documented or tested.
 
 The release notes have the full list.
 
-## Unreleased (on `main`)
-
-Online membership changes (add, promote and remove nodes) are merged on `main`. They will ship in the next release; see [Node Membership](Node-Membership). Raft RPCs now carry an `x-pg-ha-sender-id` header. A request without it is still accepted, but the project rule stays the same: run one version on every node.

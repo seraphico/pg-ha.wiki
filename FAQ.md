@@ -70,7 +70,7 @@ This can happen in quorum mode when the primary is lost shortly after a failover
 ## Nodes and configuration
 
 **Can I add a node to a running cluster?**
-Yes, on `main` and from the next release on; see [Node Membership](Node-Membership). Version 0.2.4 and earlier cannot.
+Yes, from v0.2.5 on; see [Node Membership](Node-Membership). Version 0.2.4 and earlier cannot.
 
 **A node lost its Raft data directory. Can it rejoin with its old id?**
 No. The id is stored in that directory, and reusing it would let a node rejoin without the Raft state it promised to keep. Remove the old id and add the node again with its new id.
