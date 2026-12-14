@@ -1,6 +1,6 @@
 # Node Membership
 
-A running cluster can add, promote and remove nodes without downtime. This page gives an overview and a worked example. The [Operations Guide](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#adding-a-node-online) has every precondition, reason code and failure case.
+A running cluster can add, promote and remove nodes without downtime. This page gives an overview and a worked example. The Operations Guide has the reference: [Adding a node online](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#adding-a-node-online), [Removing a node online](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#removing-a-node-online) and the full step-by-step procedure [Replacing nodes online](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#replacing-nodes-online), with every precondition, reason code and failure case.
 
 > **Version note:** this is on `main` and will ship in the next release after v0.2.4. In v0.2.4 and earlier, a node that is not part of the cluster refuses to start, and the only way to change the node set is to rebuild the cluster.
 
@@ -55,6 +55,8 @@ A change is refused with `409 member_change_refused` and a `details.reason` unle
 Only one change runs at a time. Removals relax the voter-health rule in two cases: removing a learner needs no voter health, and an offline voter can be removed if every other voter is online and caught up and at least 2 voters remain.
 
 ## Example: replace node1 with node4
+
+A short version of [Replacing nodes online](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#replacing-nodes-online). Follow the guide for a real replacement.
 
 Start: voters node1, node2, node3. node1 is the PostgreSQL primary.
 
