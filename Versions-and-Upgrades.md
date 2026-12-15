@@ -21,6 +21,7 @@ A rolling, one-node-at-a-time upgrade is not documented or tested.
 
 | Release | What to do before upgrading |
 |---|---|
+| v0.2.6 | Nothing on disk changes. Bug fix for v0.2.5: the read-only proxy no longer routes connections to a node removed with `member remove`. Upgrade from v0.2.5 if you add or remove nodes online. |
 | v0.2.5 | Nothing on disk changes. New: online membership changes (`pg-ha-ctl member list/add/promote/remove/cancel` and the matching REST endpoints). A node that the cluster does not list now waits to be added instead of exiting. Raft messages carry an `x-pg-ha-sender-id` header (a message without it is still accepted); this does not make mixed versions supported. See [Node Membership](Node-Membership). |
 | v0.2.4 | Nothing on disk changes. Quorum mode assumes `synchronous_commit` is not `off`; pg-ha now warns when it is. A former leader can be elected again right after a failover, so `/history` can show `old_leader == new_leader`. |
 | v0.2.3 | Nothing on disk changes. Health checks answer **503 `ha_loop_stalled`** when the HA loop is stuck. Load balancers that relied on a stale 200 will now take such a node out. |
