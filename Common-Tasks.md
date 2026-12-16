@@ -83,8 +83,10 @@ curl -u admin:secret -X PATCH http://node1:8008/config \
 | Kind of setting | Takes effect |
 |---|---|
 | `loop_wait`, `ttl`, `pause` | on the next HA cycle |
-| PostgreSQL parameters that need a reload | pg-ha reloads PostgreSQL |
-| PostgreSQL parameters that need a restart | pg-ha sets `pending_restart` and does **not** restart; run `ctl restart` on each node yourself |
+| PostgreSQL parameters that need a reload | every node sets the value with `ALTER SYSTEM` (it lands in `postgresql.auto.conf`) and reloads PostgreSQL |
+| PostgreSQL parameters that need a restart | written the same way; pg-ha sets `pending_restart` and does **not** restart; run `ctl restart` on each node yourself |
+
+A parameter removed from `/config` (set it to `null`) is reset on every node. A value PostgreSQL rejects is logged as an ERROR on that node and not applied. Settings pg-ha manages itself (`port`, `listen_addresses`, `primary_conninfo`, ...) are refused with 400. Before v0.2.7 these parameters were stored but never written to PostgreSQL.
 
 Reference: [Dynamic configuration changes](https://github.com/seraphico/pg-ha/blob/main/docs/en/operations-guide.md#dynamic-configuration-changes).
 
